@@ -1,0 +1,6 @@
+{
+  "name": "Cross-Campus",
+  "description": "Inter-college academic networking, structured mentorship, shared laboratory resources, and institutional collaboration platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

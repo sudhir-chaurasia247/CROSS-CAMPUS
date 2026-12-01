@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross-Campus — Inter-College Academic Networking &amp; Collaboration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bb3f019ad284d0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B82F6',
+        'on-primary': '#0B1120',
+        'primary-container': '#1D3557',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#60A5FA',
+        'on-secondary': '#0B1120',
+        'secondary-container': '#1E3352',
+        'on-secondary-container': '#BFDBFE',
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'sidebar': '#111827',
+        'surface-container-lowest': '#1E293B',
+        'surface-container-low': '#273449',
+        'surface-container': '#273449',
+        'surface-container-high': '#334155',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#132E22',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#2D2111',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#2C0B0E',
+        'error-container': '#32181B',
+        'on-error-container': '#FCA5A5',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Public Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface">Cross-Campus</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Explore</a>
+          <a href="#colleges" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Colleges</a>
+          <a href="#mentorship" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Mentorship</a>
+          <a href="#resources" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../authentication/AuthenticationOnboarding.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center shrink-0 whitespace-nowrap px-gutter-sm sm:px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In</span>
+          </a>
+          <a href="../authentication/AuthenticationOnboarding.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center shrink-0 whitespace-nowrap px-gutter-sm sm:px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-surface-container-lowest border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Your Campus Is Just the Beginning.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              Cross-Campus connects students, faculty, alumni, and student clubs across accredited institutions. Find mentors outside your department, share laboratory and software resources, and build inter-college research projects.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="../student-dashboard/StudentDashboard.html" data-component-id="button-primary-lg" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore the Network</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../authentication/AuthenticationOnboarding.html" data-component-id="button-secondary-lg" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Join Cross-Campus</span>
+              </a>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-lg text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-success" aria-hidden="true">verified</span>
+                <span class="font-label text-label-md">Verified .ac.in &amp; .edu Domains</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">hub</span>
+                <span class="font-label text-label-md tabular-nums">48 Participating Institutions</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-lg border border-outline-variant overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS7C8-ndXGnUT8BWrapJyboWF8At-b1l_E-u7VxSWGRFxBcrokPXXgR0vxQTcDzaq-HGgUg8xnNrYpS8SXoajGMxQCvZY1lRZ1mynO-Bv_bEJUBCoOv3mfm00myJnjfrqhe8gvUG10EWQhnWWxe13uibxFc9blbMQBBEfjPduKDyniaYwm6yztZqeTQW9WdFCzDar79pI1b3qj5LfOPdFU6wMs7CbzyKbjKgxODDY1H4u45GE" alt="University students collaborating outdoors on an engineering campus courtyard" class="w-full aspect-video object-cover" data-stitch-original-src="46df560a24806e42===../../images/campus_hero.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">How Cross-Campus Works</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Built for structured academic collaboration rather than passive social feeds. Every participant is verified through their institution.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">mark_email_read</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">Verify Your Institution</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Sign up with your official college email and select your role as a student, faculty member, alumni, or club lead.
+            </p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">Connect Across Colleges</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Discover faculty mentors, research peers, and alumni specialists across partner campuses based on domain expertise.
+            </p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">science</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">Share Labs &amp; Co-Host Events</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Request access to specialized equipment, software licenses, and joint club workshops with institutional credit tracking.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Featured Colleges -->
+      <section id="colleges" class="bg-surface-container-lowest border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <h2 class="font-headline text-headline-lg text-on-surface mb-gutter-xs">Featured Participating Colleges</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Verified institutions actively sharing mentorship, labs, and inter-college events.</p>
+            </div>
+            <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-secondary hover:underline inline-flex items-center gap-gutter-xs">
+              <span>View Full Directory</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface">NIT Kurukshetra</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Kurukshetra, Haryana</p>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Robotics &amp; Automation Lab, Embedded Systems Mentors, Aero-Modelling Club.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface">IIT Delhi</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">New Delhi, Delhi</p>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Distributed Systems Faculty, ANSYS Simulation Licenses, Entrepreneurship Cell.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface">IIIT Hyderabad</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Hyderabad, Telangana</p>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Computer Vision Research Group, Open-Source Coding Club, Alumni AI Mentors.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface">BITS Pilani</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Pilani, Rajasthan</p>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">FPGA Prototyping Equipment, Product Design Alumni, Interdisciplinary Workshops.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface">Delhi Technological University</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">New Delhi, Delhi</p>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Autonomous Vehicle Testing Bay, Clean Energy Society, Guest Lecture Series.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface">VIT Vellore</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Vellore, Tamil Nadu</p>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Biotech Wet Lab Access, IEEE Student Chapter, Inter-College Hackathons.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mentorship, Resource Sharing & Club Collaboration -->
+      <section id="mentorship" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+        <!-- Mentorship -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-secondary">Structured Mentorship</span>
+            <h2 class="font-headline text-headline-md text-on-surface">Guidance Across Three Transparent Tracks</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Whether you need thesis feedback from a faculty advisor or career-independent technical mentorship from alumni, choose the mentorship format that fits your project.
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="../mentorship-hub/MentorshipHub.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:underline">
+                <span>Browse Mentorship Hub</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 gap-gutter-sm">
+            <div class="p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+              <h3 class="font-title text-title-md text-on-surface">Reputation Track</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Faculty and senior peer advising earned through academic contribution and institutional credits.</p>
+            </div>
+            <div class="p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+              <h3 class="font-title text-title-md text-on-surface">Paid Expert Track</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Dedicated 1-on-1 project reviews with verified industry alumni and domain specialists.</p>
+            </div>
+            <div class="p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+              <h3 class="font-title text-title-md text-on-surface">Sponsored Track</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Institutionally funded mentorship cohorts for inter-college research and innovation challenges.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resource Sharing & Club Collaboration -->
+        <div id="resources" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-secondary">Resource Marketplace</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Shared Academic Infrastructure</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Request remote or on-campus access to specialized laboratories, licensed engineering software, workshops, and hardware kits from partner institutions.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md text-on-surface">Laboratories</div>
+              <div class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md text-on-surface">Software Licenses</div>
+              <div class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md text-on-surface">Workshops &amp; Lectures</div>
+              <div class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md text-on-surface">Testing Equipment</div>
+            </div>
+            <div>
+              <a href="../resource-marketplace/ResourceMarketplace.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:underline">
+                <span>Explore Resource Marketplace</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-secondary">Clubs &amp; Events</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Inter-College Club Collaboration</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Coding clubs, robotics societies, and entrepreneurship cells can co-host hackathons, publish event requirements, and share speaker rosters across campuses.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Inter-NIT Robotics Symposium</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">NIT Kurukshetra &amp; DTU Robotics</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary">Open for Co-Hosts</span>
+              </div>
+              <div class="flex items-center justify-between p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Distributed Systems Study Jam</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">IIIT Hyderabad Coding Club</p>
+                </div>
+                <span class="font-label text-label-sm text-success">Registration Open</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">account_balance</span>
+          </div>
+          <span class="font-title text-title-md text-on-surface">Cross-Campus</span>
+          <span class="font-body text-body-sm text-on-surface-variant">— Inter-institutional academic collaboration</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-on-surface-variant">
+          <a href="#" class="hover:text-on-surface">Institutional Guidelines</a>
+          <a href="#" class="hover:text-on-surface">Privacy &amp; Verification</a>
+          <a href="#" class="hover:text-on-surface">Contact Support</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

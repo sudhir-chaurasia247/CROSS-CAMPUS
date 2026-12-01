@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Marketplace â€” Cross-Campus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bb3f019ad284d0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B82F6',
+        'on-primary': '#0B1120',
+        'primary-container': '#1D3557',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#60A5FA',
+        'on-secondary': '#0B1120',
+        'secondary-container': '#1E3352',
+        'on-secondary-container': '#BFDBFE',
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'sidebar': '#111827',
+        'surface-container-lowest': '#1E293B',
+        'surface-container-low': '#273449',
+        'surface-container': '#273449',
+        'surface-container-high': '#334155',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#132E22',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#2D2111',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#2C0B0E',
+        'error-container': '#32181B',
+        'on-error-container': '#FCA5A5',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar (Shared Shell) -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-60 min-h-screen bg-sidebar border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center justify-between">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+            </div>
+            <span class="font-headline text-title-md text-on-surface">Cross-Campus</span>
+          </a>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1 text-on-surface-variant hover:text-on-surface" aria-label="Close navigation">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+            <span>Explore</span>
+          </a>
+          <a href="../mentorship-hub/MentorshipHub.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            <span>Mentorship</span>
+          </a>
+          <a href="../resource-marketplace/ResourceMarketplace.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">science</span>
+            <span>Resources</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+            <span>Colleges</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+            <span>Clubs &amp; Events</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" aria-hidden="true">chat_bubble_outline</span>
+              <span>Messages</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
+          <span>Help</span>
+        </a>
+        <div class="mt-gutter-xs p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface truncate">Sudhir Chaurasia</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">NIT Kurukshetra</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface" aria-label="Open navigation">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface">Resource Marketplace</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 max-w-md justify-end lg:justify-between">
+          <div class="relative hidden sm:flex items-center w-full max-w-sm">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search mentors, resources, colleges..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-10 pr-gutter-md py-gutter-xs text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-sm pl-1 pr-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+              <span class="hidden md:inline font-label text-label-md text-on-surface">Sudhir</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Filters -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+          <div class="relative lg:col-span-2 flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="res-search" type="search" oninput="filterResources()" placeholder="Search labs, software, workshops..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+          </div>
+          <select id="res-category" onchange="filterResources()" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+            <option value>All Categories</option>
+            <option value="Laboratories">Laboratories</option>
+            <option value="Software Licenses">Software Licenses</option>
+            <option value="Workshops">Workshops</option>
+            <option value="Guest Lectures">Guest Lectures</option>
+            <option value="Equipment">Equipment</option>
+            <option value="Learning Materials">Learning Materials</option>
+          </select>
+          <select id="res-college" onchange="filterResources()" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+            <option value>All Colleges</option>
+            <option value="NIT Kurukshetra">NIT Kurukshetra</option>
+            <option value="IIT Delhi">IIT Delhi</option>
+            <option value="BITS Pilani">BITS Pilani</option>
+            <option value="IIIT Hyderabad">IIIT Hyderabad</option>
+          </select>
+          <select id="res-availability" onchange="filterResources()" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+            <option value>Any Availability</option>
+            <option value="Available Now">Available Now</option>
+            <option value="By Appointment">By Appointment</option>
+          </select>
+        </section>
+
+        <!-- Resource Cards Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="resource-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-category="Laboratories" data-college="NIT Kurukshetra" data-availability="Available Now">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary">Laboratories</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Credit-Based</span>
+              </div>
+              <h2 class="font-title text-title-lg text-on-surface">6-Axis Robotics &amp; Kinematics Testbed</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">NIT Kurukshetra</p>
+              <p class="font-body text-body-md text-on-surface-variant">Remote ROS2 simulation bridge and scheduled physical bay access for inter-college robotics teams.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-success">Available Now</span>
+              <button type="button" onclick="openResourceDetails(&#39;6-Axis Robotics &amp; Kinematics Testbed&#39;, &#39;NIT Kurukshetra&#39;, &#39;Laboratories&#39;, &#39;Credit-Based&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <article class="resource-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-category="Software Licenses" data-college="IIT Delhi" data-availability="Available Now">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary">Software Licenses</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Credit-Based</span>
+              </div>
+              <h2 class="font-title text-title-lg text-on-surface">ANSYS Fluent &amp; Mechanical Suite</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">IIT Delhi</p>
+              <p class="font-body text-body-md text-on-surface-variant">Floating academic research seats for thermal and structural CFD simulations via institutional VPN.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-success">Available Now</span>
+              <button type="button" onclick="openResourceDetails(&#39;ANSYS Fluent &amp; Mechanical Suite&#39;, &#39;IIT Delhi&#39;, &#39;Software Licenses&#39;, &#39;Credit-Based&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <article class="resource-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-category="Equipment" data-college="BITS Pilani" data-availability="By Appointment">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary">Equipment</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Paid</span>
+              </div>
+              <h2 class="font-title text-title-lg text-on-surface">Xilinx Zynq UltraScale+ FPGA Kit</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">BITS Pilani</p>
+              <p class="font-body text-body-md text-on-surface-variant">Remote JTAG hardware-in-the-loop board farm for hardware acceleration and VLSI verification.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant">By Appointment</span>
+              <button type="button" onclick="openResourceDetails(&#39;Xilinx Zynq UltraScale+ FPGA Kit&#39;, &#39;BITS Pilani&#39;, &#39;Equipment&#39;, &#39;Paid&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <article class="resource-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-category="Workshops" data-college="IIIT Hyderabad" data-availability="Available Now">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary">Workshops</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Credit-Based</span>
+              </div>
+              <h2 class="font-title text-title-lg text-on-surface">Edge Vision &amp; TensorRT Bootcamp</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">IIIT Hyderabad</p>
+              <p class="font-body text-body-md text-on-surface-variant">3-day hands-on deployment workshop for student robotics and autonomous perception teams.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-success">Available Now</span>
+              <button type="button" onclick="openResourceDetails(&#39;Edge Vision &amp; TensorRT Bootcamp&#39;, &#39;IIIT Hyderabad&#39;, &#39;Workshops&#39;, &#39;Credit-Based&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <article class="resource-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-category="Guest Lectures" data-college="IIT Delhi" data-availability="By Appointment">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary">Guest Lectures</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Credit-Based</span>
+              </div>
+              <h2 class="font-title text-title-lg text-on-surface">Distributed Consensus Seminar Series</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">IIT Delhi</p>
+              <p class="font-body text-body-md text-on-surface-variant">Live remote faculty colloquium open to partner engineering departments and CS clubs.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant">By Appointment</span>
+              <button type="button" onclick="openResourceDetails(&#39;Distributed Consensus Seminar Series&#39;, &#39;IIT Delhi&#39;, &#39;Guest Lectures&#39;, &#39;Credit-Based&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <article class="resource-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-category="Learning Materials" data-college="NIT Kurukshetra" data-availability="Available Now">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-secondary">Learning Materials</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Credit-Based</span>
+              </div>
+              <h2 class="font-title text-title-lg text-on-surface">Embedded Linux Lab Manual &amp; Datasets</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">NIT Kurukshetra</p>
+              <p class="font-body text-body-md text-on-surface-variant">Structured lab exercises, Yocto build recipes, and sensor calibration datasets.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-success">Available Now</span>
+              <button type="button" onclick="openResourceDetails(&#39;Embedded Linux Lab Manual &amp; Datasets&#39;, &#39;NIT Kurukshetra&#39;, &#39;Learning Materials&#39;, &#39;Credit-Based&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Resource Details & Request Access Modal -->
+  <div id="resource-detail-modal" class="fixed inset-0 z-50 hidden bg-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div>
+          <span id="modal-res-category" class="font-label text-label-md text-secondary">Laboratories</span>
+          <h2 id="modal-res-title" class="font-headline text-headline-sm text-on-surface">6-Axis Robotics &amp; Kinematics Testbed</h2>
+          <p id="modal-res-college" class="font-body text-body-sm text-on-surface-variant">Provided by NIT Kurukshetra</p>
+        </div>
+        <button type="button" onclick="closeResourceDetails()" class="p-1 rounded text-on-surface-variant hover:text-on-surface" aria-label="Close modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIw3GHDgjUwVh5xeM27WogD7kz5EM-3WiOgAuTdKRaqEgkPF5ZokaX0wVxIObWqs4iHcQmEIt0nh_8L02vnyPtI8bmLInWn06SkqxRHuJCdnIZaXGP8FkE22R3y4-yijpLh4j3bchghZlqwEHP73x2TF5Zgnx9A0i-zNdTRI3CEthvNSKILiVX_vQY-syolZERfuP9pN5ao216vM8cPKC6Z8AtCRyCR27dFmTzEyftWklhWx52" alt="University robotics and automation laboratory" class="w-full h-48 object-cover rounded border border-outline-variant" data-stitch-original-src="872f35ff744eb246===../../images/lab_robotics.jpg">
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+          <p class="font-label text-label-sm text-on-surface-variant">Classification</p>
+          <p id="modal-res-tier" class="font-title text-title-sm text-on-surface">Credit-Based</p>
+        </div>
+        <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+          <p class="font-label text-label-sm text-on-surface-variant">Access Mode</p>
+          <p class="font-title text-title-sm text-on-surface">Remote &amp; On-Site</p>
+        </div>
+        <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+          <p class="font-label text-label-sm text-on-surface-variant">Coordinator</p>
+          <p class="font-title text-title-sm text-on-surface">Dept. of Automation</p>
+        </div>
+      </div>
+
+      <form onsubmit="submitResourceRequest(event)" class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+        <h3 class="font-title text-title-md text-on-surface">Request Access</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Duration Needed</span>
+            <select class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              <option>2 Weeks (Project Sprint)</option>
+              <option>1 Month (Research Module)</option>
+              <option>1 Semester (Capstone)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Team Size</span>
+            <input type="number" min="1" max="10" value="3" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Academic Purpose</span>
+          <textarea rows="3" required placeholder="Briefly describe your project or coursework requirement..." class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"></textarea>
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="closeResourceDetails()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md">Request Access</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function filterResources() {
+      const q = document.getElementById('res-search').value.toLowerCase();
+      const cat = document.getElementById('res-category').value;
+      const col = document.getElementById('res-college').value;
+      const avail = document.getElementById('res-availability').value;
+      document.querySelectorAll('.resource-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const ok = (!q || text.includes(q)) && (!cat || card.dataset.category === cat) && (!col || card.dataset.college === col) && (!avail || card.dataset.availability === avail);
+        card.classList.toggle('hidden', !ok);
+      });
+    }
+    function openResourceDetails(title, college, category, tier) {
+      document.getElementById('modal-res-title').textContent = title;
+      document.getElementById('modal-res-college').textContent = 'Provided by ' + college;
+      document.getElementById('modal-res-category').textContent = category;
+      document.getElementById('modal-res-tier').textContent = tier;
+      document.getElementById('resource-detail-modal').classList.remove('hidden');
+    }
+    function closeResourceDetails() {
+      document.getElementById('resource-detail-modal').classList.add('hidden');
+    }
+    function submitResourceRequest(e) {
+      e.preventDefault();
+      closeResourceDetails();
+    }
+  </script>
+
+
+</body></html>

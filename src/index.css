@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3B82F6;
+  --color-on-primary: #0B1120;
+  --color-primary-container: #1D3557;
+  --color-on-primary-container: #DBEAFE;
+
+  --color-secondary: #60A5FA;
+  --color-on-secondary: #0B1120;
+  --color-secondary-container: #1E3352;
+  --color-on-secondary-container: #BFDBFE;
+
+  --color-surface: #0F172A;
+  --color-on-surface: #F1F5F9;
+  --color-sidebar: #111827;
+  --color-surface-container-lowest: #1E293B;
+  --color-surface-container-low: #273449;
+  --color-surface-container: #273449;
+  --color-surface-container-high: #334155;
+  --color-on-surface-variant: #94A3B8;
+
+  --color-outline: #64748B;
+  --color-outline-variant: #334155;
+
+  --color-success: #22C55E;
+  --color-on-success: #052E16;
+  --color-success-container: #132E22;
+  --color-on-success-container: #86EFAC;
+
+  --color-warning: #F59E0B;
+  --color-on-warning: #271402;
+  --color-warning-container: #2D2111;
+  --color-on-warning-container: #FCD34D;
+
+  --color-error: #EF4444;
+  --color-on-error: #2C0B0E;
+  --color-error-container: #32181B;
+  --color-on-error-container: #FCA5A5;
+
+  --color-inverse-surface: #F1F5F9;
+  --color-inverse-on-surface: #0F172A;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0F172A;
+    color: #F1F5F9;
+    font-family: var(--font-body);
+  }
+
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #60A5FA;
+    outline-offset: 2px;
+  }
+}

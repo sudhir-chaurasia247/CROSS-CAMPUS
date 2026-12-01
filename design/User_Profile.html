@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile â€” Cross-Campus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bb3f019ad284d0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B82F6',
+        'on-primary': '#0B1120',
+        'primary-container': '#1D3557',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#60A5FA',
+        'on-secondary': '#0B1120',
+        'secondary-container': '#1E3352',
+        'on-secondary-container': '#BFDBFE',
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'sidebar': '#111827',
+        'surface-container-lowest': '#1E293B',
+        'surface-container-low': '#273449',
+        'surface-container': '#273449',
+        'surface-container-high': '#334155',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#132E22',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#2D2111',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#2C0B0E',
+        'error-container': '#32181B',
+        'on-error-container': '#FCA5A5',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar (Shared Shell) -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-60 min-h-screen bg-sidebar border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center justify-between">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+            </div>
+            <span class="font-headline text-title-md text-on-surface">Cross-Campus</span>
+          </a>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1 text-on-surface-variant hover:text-on-surface" aria-label="Close navigation">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+            <span>Explore</span>
+          </a>
+          <a href="../mentorship-hub/MentorshipHub.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            <span>Mentorship</span>
+          </a>
+          <a href="../resource-marketplace/ResourceMarketplace.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">science</span>
+            <span>Resources</span>
+          </a>
+          <a href="../college-directory/CollegeDirectory.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+            <span>Colleges</span>
+          </a>
+          <a href="../clubs-events/ClubsEvents.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+            <span>Clubs &amp; Events</span>
+          </a>
+          <a href="../messages/MessagesNotifications.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" aria-hidden="true">chat_bubble_outline</span>
+              <span>Messages</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../user-profile/UserProfile.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
+          <span>Help</span>
+        </a>
+        <div class="mt-gutter-xs p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface truncate">Sudhir Chaurasia</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">NIT Kurukshetra</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface" aria-label="Open navigation">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface">My Profile</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 max-w-md justify-end lg:justify-between">
+          <div class="relative hidden sm:flex items-center w-full max-w-sm">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search mentors, resources, colleges..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-10 pr-gutter-md py-gutter-xs text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-sm pl-1 pr-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+              <span class="hidden md:inline font-label text-label-md text-on-surface">Sudhir</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Profile Header -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex items-start sm:items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-20 h-20 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Sudhir Chaurasia</h2>
+              <p class="font-body text-body-md text-on-surface-variant">B.Tech Computer Engineering (Class of 2027) â€¢ NIT Kurukshetra</p>
+              <div class="flex flex-wrap items-center gap-gutter-xs mt-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Role: Student</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Role: Peer Mentor (EMR Club)</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="openEditProfile()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container font-label text-label-md text-on-surface shrink-0">
+            Edit Profile
+          </button>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <!-- Projects -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-sm text-on-surface">Projects</h3>
+              <div class="flex flex-col gap-gutter-sm">
+                <article class="p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <h4 class="font-title text-title-md text-on-surface">Fault-Tolerant Key-Value Store (Raft)</h4>
+                    <span class="font-label text-label-sm text-secondary">Advised by IIT Delhi</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Implemented leader election and log replication in Go with deterministic network partition testing.</p>
+                </article>
+                <article class="p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+                  <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                    <h4 class="font-title text-title-md text-on-surface">ROS2 Autonomous Rover Navigation</h4>
+                    <span class="font-label text-label-sm text-secondary">NIT Kurukshetra &amp; DTU</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Stereo-depth SLAM pipeline running on Jetson Orin Nano for outdoor campus terrain.</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- Mentorship History & Contributions -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-sm text-on-surface">Mentorship History &amp; Contributions</h3>
+              <div class="divide-y divide-outline-variant">
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Mentee: Prof. Vikramaditya Rao (NIT Kurukshetra)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Sponsored Track â€¢ Kinematics &amp; Control</p>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+                </div>
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Contributed: Embedded Linux Lab Setup Guide</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Shared with 4 partner colleges</p>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums">Oct 2026</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Skills, Interests, Achievements -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface">Skills</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container font-label text-label-sm text-on-surface">Go / Systems</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container font-label text-label-sm text-on-surface">Embedded Linux</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container font-label text-label-sm text-on-surface">ROS2</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container font-label text-label-sm text-on-surface">C++</span>
+              </div>
+            </section>
+
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface">Interests</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container font-label text-label-sm text-on-secondary-container">Distributed Consensus</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container font-label text-label-sm text-on-secondary-container">Autonomous Robotics</span>
+              </div>
+            </section>
+
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface">Achievements</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">â€¢ 2nd Place, North Zone Hardware Hackathon 2026</p>
+              <p class="font-body text-body-sm text-on-surface-variant">â€¢ Verified Peer Mentor, EMR Robotics Society</p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden bg-primary/40 flex items-center justify-center p-gutter-md">
+    <form onsubmit="event.preventDefault(); closeEditProfile();" class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface">Edit Profile</h2>
+        <button type="button" onclick="closeEditProfile()" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Full Name</span>
+        <input type="text" value="Sudhir Chaurasia" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Active Roles</span>
+        <input type="text" value="Student, Peer Mentor" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Skills</span>
+        <input type="text" value="Go, Embedded Linux, ROS2, C++" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface">
+      </label>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closeEditProfile()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md">Save Changes</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function openEditProfile() { document.getElementById('edit-profile-modal').classList.remove('hidden'); }
+    function closeEditProfile() { document.getElementById('edit-profile-modal').classList.add('hidden'); }
+  </script>
+
+
+</body></html>

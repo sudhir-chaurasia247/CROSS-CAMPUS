@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Directory &amp; Profile â€” Cross-Campus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bb3f019ad284d0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B82F6',
+        'on-primary': '#0B1120',
+        'primary-container': '#1D3557',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#60A5FA',
+        'on-secondary': '#0B1120',
+        'secondary-container': '#1E3352',
+        'on-secondary-container': '#BFDBFE',
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'sidebar': '#111827',
+        'surface-container-lowest': '#1E293B',
+        'surface-container-low': '#273449',
+        'surface-container': '#273449',
+        'surface-container-high': '#334155',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#132E22',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#2D2111',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#2C0B0E',
+        'error-container': '#32181B',
+        'on-error-container': '#FCA5A5',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar (Shared Shell) -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-60 min-h-screen bg-sidebar border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center justify-between">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+            </div>
+            <span class="font-headline text-title-md text-on-surface">Cross-Campus</span>
+          </a>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1 text-on-surface-variant hover:text-on-surface" aria-label="Close navigation">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+            <span>Explore</span>
+          </a>
+          <a href="../mentorship-hub/MentorshipHub.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            <span>Mentorship</span>
+          </a>
+          <a href="../resource-marketplace/ResourceMarketplace.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">science</span>
+            <span>Resources</span>
+          </a>
+          <a href="../college-directory/CollegeDirectory.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+            <span>Colleges</span>
+          </a>
+          <a href="../clubs-events/ClubsEvents.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+            <span>Clubs &amp; Events</span>
+          </a>
+          <a href="../messages/MessagesNotifications.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" aria-hidden="true">chat_bubble_outline</span>
+              <span>Messages</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../user-profile/UserProfile.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
+          <span>Help</span>
+        </a>
+        <div class="mt-gutter-xs p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface truncate">Sudhir Chaurasia</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">NIT Kurukshetra</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface" aria-label="Open navigation">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface">Colleges</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 max-w-md justify-end lg:justify-between">
+          <div class="relative hidden sm:flex items-center w-full max-w-sm">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search mentors, resources, colleges..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-10 pr-gutter-md py-gutter-xs text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-sm pl-1 pr-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+              <span class="hidden md:inline font-label text-label-md text-on-surface">Sudhir</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- View Switcher -->
+        <div role="tablist" aria-label="College views" class="flex items-center gap-gutter-lg border-b border-outline-variant">
+          <button role="tab" id="tab-profile" aria-selected="true" onclick="switchCollegeView(&#39;profile&#39;)" class="pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg">
+            NIT Kurukshetra Profile
+          </button>
+          <button role="tab" id="tab-directory" aria-selected="false" onclick="switchCollegeView(&#39;directory&#39;)" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+            College Directory
+          </button>
+        </div>
+
+        <!-- VIEW 1: DETAILED COLLEGE PROFILE (NIT KURUKSHETRA) -->
+        <section id="view-college-profile" class="flex flex-col gap-gutter-lg">
+          <!-- Institutional Header Card -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-start sm:items-center gap-gutter-md">
+              <div class="w-16 h-16 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0 font-headline text-headline-md">
+                NIT
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xs">
+                  <h2 class="font-headline text-headline-md text-on-surface">NIT Kurukshetra</h2>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">verified</span>
+                    <span>Verified Institution</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Kurukshetra, Haryana â€¢ Institute of National Importance (Est. 1963)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" onclick="openCollabModal()" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">
+                Propose Collaboration
+              </button>
+            </div>
+          </div>
+
+          <!-- About & Collaboration Summary -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+              <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-on-surface">About</h3>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  National Institute of Technology Kurukshetra is an engineering and research university actively participating in inter-college mentorship, shared robotics infrastructure, and joint technical symposia across North India.
+                </p>
+              </section>
+
+              <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-surface">Departments</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low font-title text-title-sm text-on-surface">Computer Engineering</div>
+                  <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low font-title text-title-sm text-on-surface">Electronics &amp; Communication</div>
+                  <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low font-title text-title-sm text-on-surface">Mechanical &amp; Automation</div>
+                  <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low font-title text-title-sm text-on-surface">Electrical Engineering</div>
+                </div>
+              </section>
+
+              <!-- Top Faculty, Students & Alumni -->
+              <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-surface">Top Faculty, Students &amp; Alumni</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                  <div class="p-gutter-md rounded border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-secondary">Top Faculty</span>
+                    <p class="font-title text-title-sm text-on-surface">Prof. Vikramaditya Rao</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Robotics &amp; Control Systems</p>
+                  </div>
+                  <div class="p-gutter-md rounded border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-secondary">Top Student</span>
+                    <p class="font-title text-title-sm text-on-surface">Sudhir Chaurasia</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">CSE â€¢ 4 Cross-Campus Projects</p>
+                  </div>
+                  <div class="p-gutter-md rounded border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-secondary">Top Alumnus</span>
+                    <p class="font-title text-title-sm text-on-surface">Nikhil Bansal (â€™18)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Staff Distributed Engineer</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Resources & Clubs -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-on-surface">Shared Resources</h3>
+                  <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant">
+                    <li>â€¢ 6-Axis Robotics &amp; Kinematics Testbed</li>
+                    <li>â€¢ Embedded Linux Lab Manual &amp; Datasets</li>
+                    <li>â€¢ High-Voltage Power Electronics Bay</li>
+                  </ul>
+                </section>
+                <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-on-surface">Clubs &amp; Societies</h3>
+                  <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant">
+                    <li>â€¢ Technobyte Coding Club</li>
+                    <li>â€¢ Embedded &amp; Robotics Society (EMR)</li>
+                    <li>â€¢ Entrepreneurship Cell (E-Cell)</li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+
+            <!-- Right Column: Achievements, Alumni Directory, Collaboration -->
+            <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+              <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-on-surface">Institutional Collaboration</h3>
+                <div class="divide-y divide-outline-variant">
+                  <div class="py-gutter-sm flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant">Partner Colleges</span>
+                    <span class="font-title text-title-sm text-on-surface tabular-nums">14</span>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant">Active Lab Shares</span>
+                    <span class="font-title text-title-sm text-on-surface tabular-nums">9</span>
+                  </div>
+                  <div class="py-gutter-sm flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant">Verified Alumni Mentors</span>
+                    <span class="font-title text-title-sm text-on-surface tabular-nums">38</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-on-surface">Recent Achievements</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">â€¢ Co-hosted Inter-NIT Autonomous Rover Track with DTU (2026).</p>
+                <p class="font-body text-body-sm text-on-surface-variant">â€¢ 420+ cross-college mentorship hours logged in 2025â€“26.</p>
+              </section>
+
+              <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-on-surface">Alumni Directory</h3>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+                    <p class="font-title text-title-sm text-on-surface">Nikhil Bansal (â€™18)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Systems Architecture Mentor</p>
+                  </div>
+                  <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+                    <p class="font-title text-title-sm text-on-surface">Rituja Verma (â€™20)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">ML Infrastructure Lead</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: COLLEGE DIRECTORY -->
+        <section id="view-college-directory" class="hidden flex flex-col gap-gutter-lg">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <input id="col-search" type="search" oninput="filterColleges()" placeholder="Search colleges by name or city..." class="rounded border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm text-body-md text-on-surface focus:bg-surface-container-lowest focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+            <select id="col-location" onchange="filterColleges()" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              <option value>All Locations</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Rajasthan">Rajasthan</option>
+            </select>
+            <select id="col-type" onchange="filterColleges()" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              <option value>All Institution Types</option>
+              <option value="Public Technical">Public Technical (NIT / IIT)</option>
+              <option value="Research University">Research University (IIIT)</option>
+              <option value="Private Deemed">Private Deemed University</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="college-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-location="Haryana" data-type="Public Technical">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm mb-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">NIT Kurukshetra</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant mb-gutter-sm">Kurukshetra, Haryana â€¢ Public Technical</p>
+                <p class="font-body text-body-md text-on-surface-variant">Robotics testbeds, embedded systems mentors, and active student engineering societies.</p>
+              </div>
+              <button type="button" onclick="switchCollegeView(&#39;profile&#39;)" class="w-full px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md">View College Profile</button>
+            </article>
+
+            <article class="college-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-location="Delhi" data-type="Public Technical">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm mb-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">IIT Delhi</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant mb-gutter-sm">New Delhi, Delhi â€¢ Public Technical</p>
+                <p class="font-body text-body-md text-on-surface-variant">Distributed systems faculty, ANSYS licensing, and inter-college colloquiums.</p>
+              </div>
+              <button type="button" onclick="switchCollegeView(&#39;profile&#39;)" class="w-full px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">View College Profile</button>
+            </article>
+
+            <article class="college-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-location="Telangana" data-type="Research University">
+              <div>
+                <div class="flex items-start justify-between gap-gutter-sm mb-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">IIIT Hyderabad</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant mb-gutter-sm">Hyderabad, Telangana â€¢ Research University</p>
+                <p class="font-body text-body-md text-on-surface-variant">Computer vision research cohorts, edge AI workshops, and open-source coding clubs.</p>
+              </div>
+              <button type="button" onclick="switchCollegeView(&#39;profile&#39;)" class="w-full px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">View College Profile</button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Collaboration Proposal Modal -->
+  <div id="collab-modal" class="fixed inset-0 z-50 hidden bg-primary/40 flex items-center justify-center p-gutter-md">
+    <form onsubmit="event.preventDefault(); closeCollabModal();" class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface">Propose Institutional Collaboration</h2>
+        <button type="button" onclick="closeCollabModal()" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Collaboration Type</span>
+        <select class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface">
+          <option>Joint Research / Lab Access</option>
+          <option>Inter-College Event Co-Hosting</option>
+          <option>Faculty Guest Lecture Exchange</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Proposal Summary</span>
+        <textarea rows="3" required placeholder="Describe scope, timeline, and participating departments..." class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface"></textarea>
+      </label>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closeCollabModal()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md">Send Proposal</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function switchCollegeView(view) {
+      const profile = document.getElementById('view-college-profile');
+      const directory = document.getElementById('view-college-directory');
+      const tP = document.getElementById('tab-profile');
+      const tD = document.getElementById('tab-directory');
+      if (view === 'profile') {
+        profile.classList.remove('hidden');
+        directory.classList.add('hidden');
+        tP.className = 'pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg';
+        tD.className = 'pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+      } else {
+        directory.classList.remove('hidden');
+        profile.classList.add('hidden');
+        tD.className = 'pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg';
+        tP.className = 'pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+      }
+    }
+    function filterColleges() {
+      const q = document.getElementById('col-search').value.toLowerCase();
+      const loc = document.getElementById('col-location').value;
+      const type = document.getElementById('col-type').value;
+      document.querySelectorAll('.college-card').forEach(c => {
+        const ok = (!q || c.textContent.toLowerCase().includes(q)) && (!loc || c.dataset.location === loc) && (!type || c.dataset.type === type);
+        c.classList.toggle('hidden', !ok);
+      });
+    }
+    function openCollabModal() { document.getElementById('collab-modal').classList.remove('hidden'); }
+    function closeCollabModal() { document.getElementById('collab-modal').classList.add('hidden'); }
+  </script>
+
+
+</body></html>

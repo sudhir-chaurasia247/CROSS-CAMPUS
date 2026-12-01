@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Admin Dashboard — Cross-Campus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bb3f019ad284d0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B82F6',
+        'on-primary': '#0B1120',
+        'primary-container': '#1D3557',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#60A5FA',
+        'on-secondary': '#0B1120',
+        'secondary-container': '#1E3352',
+        'on-secondary-container': '#BFDBFE',
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'sidebar': '#111827',
+        'surface-container-lowest': '#1E293B',
+        'surface-container-low': '#273449',
+        'surface-container': '#273449',
+        'surface-container-high': '#334155',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#132E22',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#2D2111',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#2C0B0E',
+        'error-container': '#32181B',
+        'on-error-container': '#FCA5A5',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden"></div>
+
+    <!-- College Admin Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-60 min-h-screen bg-sidebar border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-sm text-on-surface block leading-tight">Cross-Campus</span>
+              <span class="font-label text-label-sm text-secondary">College Admin</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1 text-on-surface-variant" aria-label="Close navigation">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="College admin navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="../college-admin/CollegeAdminDashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="#verifications" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span><span>Verifications</span></span>
+            <span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="#requests" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">science</span>
+            <span>Resource Requests</span>
+          </a>
+          <a href="#management" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+            <span>Clubs &amp; Alumni</span>
+          </a>
+          <a href="../compliance-reports/ComplianceReports.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">assessment</span>
+            <span>Compliance Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-outline-variant">
+        <div class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiCwLhkrTG1vKF7-Nu7NwVnr4RDVuy9IVryvqtDBKv0NYhl7rDmm7TQA24H3VskCT9Wm_bjaMvoH_994zCbN1J5AgkHIrIvm2WXl24XmF7pKpoIOLD4fn9B2RBMPiG--bJ_FZQ-H8pJZtWY6fqtPtMT98SZpnlyrxOQKKt8VVtAyTpyvaPcn8328YwnAm9bHFDKjHvzHW816mfF5BCvnB88nFsTqPNmJEYl-dqvdA6Jw04UIKcsAaU3w" alt="Dr. Sunita Deshpande" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="06b168c7865e4338===../../images/avatar_mentor_2.jpg">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface truncate">Dr. Sunita Deshpande</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">NIT Kurukshetra Admin</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface-variant" aria-label="Open navigation">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface">NIT Kurukshetra — Institutional Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="openProfileEditor()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container font-label text-label-md text-on-surface">
+            Edit College Profile
+          </button>
+          <a href="../compliance-reports/ComplianceReports.html" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md">
+            NAAC/NIRF Reports
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Institutional Collaboration Metrics -->
+        <section class="grid grid-cols-2 md:grid-cols-5 gap-gutter-md">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Resources Shared</p>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">14</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Students Reached</p>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">642</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Mentorship Pairings</p>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">87</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Cross-College Events</p>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">11</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md col-span-2 md:col-span-1">
+            <p class="font-label text-label-sm text-on-surface-variant">Collaboration Credits</p>
+            <p class="font-headline text-headline-md text-secondary tabular-nums mt-gutter-xs">1,280</p>
+          </div>
+        </section>
+
+        <!-- Pending User Verifications & Resource Requests -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+          <section id="verifications" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Pending User Verifications</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">NIT Kurukshetra Only</span>
+            </div>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Aarav Malhotra • <span class="font-normal text-on-surface-variant">Alumni (’19)</span></p>
+                  <p class="font-body text-body-sm text-on-surface-variant">aarav.m19@nitkkr.ac.in • ECE Dept.</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" onclick="confirmAction(&#39;Approve verification for Aarav Malhotra?&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Approve</button>
+                  <button type="button" onclick="confirmAction(&#39;Reject verification for Aarav Malhotra?&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface font-label text-label-sm">Reject</button>
+                </div>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Dr. Neha Bansal • <span class="font-normal text-on-surface-variant">Faculty</span></p>
+                  <p class="font-body text-body-sm text-on-surface-variant">neha.bansal@nitkkr.ac.in • Mechanical Dept.</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" onclick="confirmAction(&#39;Approve verification for Dr. Neha Bansal?&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Approve</button>
+                  <button type="button" onclick="confirmAction(&#39;Reject verification for Dr. Neha Bansal?&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface font-label text-label-sm">Reject</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="requests" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Pending Resource Requests</h2>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">6-Axis Robotics Testbed</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Requested by DTU Robotics Team (2 weeks)</p>
+                </div>
+                <button type="button" onclick="confirmAction(&#39;Approve remote lab access for DTU Robotics Team?&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm shrink-0">Grant Access</button>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Embedded Linux Lab Datasets</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Requested by BITS Pilani ECE Dept.</p>
+                </div>
+                <button type="button" onclick="confirmAction(&#39;Approve dataset access for BITS Pilani ECE Dept.?&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm shrink-0">Grant Access</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Management Panels: Active Collaborations, Resource/Club/Alumni Management -->
+        <section id="management" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Resource Management</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">9 active labs &amp; datasets listed by NIT Kurukshetra departments.</p>
+            </div>
+            <a href="../resource-marketplace/ResourceMarketplace.html" class="font-label text-label-md text-secondary hover:underline">Manage Listings</a>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Club Management</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">6 verified student clubs authorized to publish inter-college events.</p>
+            </div>
+            <a href="../clubs-events/ClubsEvents.html" class="font-label text-label-md text-secondary hover:underline">Review Clubs</a>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Alumni Management</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">38 verified alumni mentors linked to NIT Kurukshetra.</p>
+            </div>
+            <a href="../college-directory/CollegeDirectory.html" class="font-label text-label-md text-secondary hover:underline">View Alumni Directory</a>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div id="confirm-dialog" class="fixed inset-0 z-50 hidden bg-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-on-surface">Confirm Institutional Action</h2>
+      <p id="confirm-text" class="font-body text-body-md text-on-surface-variant">Proceed with this action?</p>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closeConfirm()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" onclick="closeConfirm()" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- College Profile Editor Modal -->
+  <div id="profile-editor-modal" class="fixed inset-0 z-50 hidden bg-primary/40 flex items-center justify-center p-gutter-md">
+    <form onsubmit="event.preventDefault(); closeProfileEditor();" class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface">College Profile Editor</h2>
+        <button type="button" onclick="closeProfileEditor()" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Institution Name</span>
+        <input type="text" value="NIT Kurukshetra" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-body-md">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">About Summary</span>
+        <textarea rows="3" class="rounded border border-outline-variant px-gutter-md py-gutter-sm text-body-md">National Institute of Technology Kurukshetra is an engineering and research university actively participating in inter-college mentorship and shared robotics infrastructure.</textarea>
+      </label>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closeProfileEditor()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md">Save Profile</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function confirmAction(msg) {
+      document.getElementById('confirm-text').textContent = msg;
+      document.getElementById('confirm-dialog').classList.remove('hidden');
+    }
+    function closeConfirm() { document.getElementById('confirm-dialog').classList.add('hidden'); }
+    function openProfileEditor() { document.getElementById('profile-editor-modal').classList.remove('hidden'); }
+    function closeProfileEditor() { document.getElementById('profile-editor-modal').classList.add('hidden'); }
+  </script>
+
+
+</body></html>

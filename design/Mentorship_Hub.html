@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentorship Hub â€” Cross-Campus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bb3f019ad284d0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B82F6',
+        'on-primary': '#0B1120',
+        'primary-container': '#1D3557',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#60A5FA',
+        'on-secondary': '#0B1120',
+        'secondary-container': '#1E3352',
+        'on-secondary-container': '#BFDBFE',
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'sidebar': '#111827',
+        'surface-container-lowest': '#1E293B',
+        'surface-container-low': '#273449',
+        'surface-container': '#273449',
+        'surface-container-high': '#334155',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#132E22',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#2D2111',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#2C0B0E',
+        'error-container': '#32181B',
+        'on-error-container': '#FCA5A5',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar (Shared Shell) -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-60 min-h-screen bg-sidebar border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center justify-between">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+            </div>
+            <span class="font-headline text-title-md text-on-surface">Cross-Campus</span>
+          </a>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1 text-on-surface-variant hover:text-on-surface" aria-label="Close navigation">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+            <span>Explore</span>
+          </a>
+          <a href="../mentorship-hub/MentorshipHub.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            <span>Mentorship</span>
+          </a>
+          <a href="../resource-marketplace/ResourceMarketplace.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">science</span>
+            <span>Resources</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+            <span>Colleges</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+            <span>Clubs &amp; Events</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" aria-hidden="true">chat_bubble_outline</span>
+              <span>Messages</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
+          <span>Help</span>
+        </a>
+        <div class="mt-gutter-xs p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface truncate">Sudhir Chaurasia</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">NIT Kurukshetra</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface" aria-label="Open navigation">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface">Mentorship Hub</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 max-w-md justify-end lg:justify-between">
+          <div class="relative hidden sm:flex items-center w-full max-w-sm">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search mentors, resources, colleges..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-10 pr-gutter-md py-gutter-xs text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-sm pl-1 pr-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia" class="w-7 h-7 rounded-full object-cover" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+              <span class="hidden md:inline font-label text-label-md text-on-surface">Sudhir</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Tabs -->
+        <div role="tablist" aria-label="Mentorship sections" class="flex items-center gap-gutter-lg border-b border-outline-variant">
+          <button role="tab" id="tab-discover" aria-selected="true" onclick="switchMentorshipTab(&#39;discover&#39;)" class="pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg transition-colors duration-state-change">
+            Discover Mentors
+          </button>
+          <button role="tab" id="tab-pairings" aria-selected="false" onclick="switchMentorshipTab(&#39;pairings&#39;)" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            Active Pairings &amp; Progress
+          </button>
+        </div>
+
+        <!-- TAB 1: DISCOVER MENTORS -->
+        <section id="panel-discover" class="flex flex-col gap-gutter-lg">
+          <!-- Search & Filter Bar -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+            <div class="relative lg:col-span-2 flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+              <input id="mentor-search" type="search" placeholder="Search by name, skill, or research topic..." oninput="filterMentors()" class="w-full rounded border border-outline-variant bg-surface-container-low pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+            </div>
+            <select id="filter-expertise" onchange="filterMentors()" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              <option value>All Expertise</option>
+              <option value="Distributed Systems">Distributed Systems</option>
+              <option value="Computer Vision">Computer Vision</option>
+              <option value="Robotics">Robotics &amp; Control</option>
+              <option value="Embedded Systems">Embedded Systems</option>
+            </select>
+            <select id="filter-college" onchange="filterMentors()" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              <option value>All Colleges</option>
+              <option value="IIT Delhi">IIT Delhi</option>
+              <option value="IIIT Hyderabad">IIIT Hyderabad</option>
+              <option value="NIT Kurukshetra">NIT Kurukshetra</option>
+              <option value="BITS Pilani">BITS Pilani</option>
+            </select>
+            <select id="filter-tier" onchange="filterMentors()" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              <option value>All Mentor Tiers</option>
+              <option value="Reputation Track">Reputation Track</option>
+              <option value="Paid Expert Track">Paid Expert Track</option>
+              <option value="Sponsored Track">Sponsored Track</option>
+            </select>
+          </div>
+
+          <!-- Mentor Grid -->
+          <div id="mentor-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Mentor 1 -->
+            <article class="mentor-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-expertise="Distributed Systems" data-college="IIT Delhi" data-tier="Reputation Track">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDqnbBe7RWm3t_y-An0RHDUUu9Em5YVm3DxEqdosC0QWQxv7T-K13rMz_jte3viDuN7KlCR7S0zMv-fiJfI3_XYqJVwdzBwDa0ngVCzxVmIwnvU22YtMexgH5ZpeZTCyNDxkDVVc7i39_14pXQgQkO9xan_OOvqzqNhKthJL0t648u9HY7dQVogfA-mU7FTBD1OmV2tlGX-Ow-4EUipiae1O-0y4Dtr84XQBdCNeRUis0cp95UtdwOKg" alt="Dr. Arvind Mehta" class="w-14 h-14 rounded-full object-cover border border-outline-variant" data-stitch-original-src="045f5bb2692c1005===../../images/avatar_mentor_1.jpg">
+                    <div>
+                      <h2 class="font-title text-title-lg text-on-surface">Dr. Arvind Mehta</h2>
+                      <p class="font-body text-body-sm text-on-surface-variant">Associate Professor, CSE</p>
+                      <p class="font-label text-label-md text-secondary">IIT Delhi</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Reputation Track</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Distributed Systems, Fault-Tolerant Storage, and Undergraduate Thesis Advising.</p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Distributed Systems</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Go / Rust</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Research Methods</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span>4.9 (24)</span>
+                  </span>
+                  <span class="font-label text-label-md text-success">Thu &amp; Fri</span>
+                </div>
+                <button type="button" onclick="openMentorProfile(&#39;Dr. Arvind Mehta&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">
+                  View Profile
+                </button>
+              </footer>
+            </article>
+
+            <!-- Mentor 2 -->
+            <article class="mentor-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-expertise="Computer Vision" data-college="IIIT Hyderabad" data-tier="Paid Expert Track">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiCwLhkrTG1vKF7-Nu7NwVnr4RDVuy9IVryvqtDBKv0NYhl7rDmm7TQA24H3VskCT9Wm_bjaMvoH_994zCbN1J5AgkHIrIvm2WXl24XmF7pKpoIOLD4fn9B2RBMPiG--bJ_FZQ-H8pJZtWY6fqtPtMT98SZpnlyrxOQKKt8VVtAyTpyvaPcn8328YwnAm9bHFDKjHvzHW816mfF5BCvnB88nFsTqPNmJEYl-dqvdA6Jw04UIKcsAaU3w" alt="Ananya Deshmukh" class="w-14 h-14 rounded-full object-cover border border-outline-variant" data-stitch-original-src="06b168c7865e4338===../../images/avatar_mentor_2.jpg">
+                    <div>
+                      <h2 class="font-title text-title-lg text-on-surface">Ananya Deshmukh</h2>
+                      <p class="font-body text-body-sm text-on-surface-variant">Staff AI Researcher &amp; Alumna</p>
+                      <p class="font-label text-label-md text-secondary">IIIT Hyderabad</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Paid Expert Track</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Applied Computer Vision, Edge Model Quantization, and Capstone Architecture Reviews.</p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Computer Vision</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">PyTorch</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Edge AI</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span>4.8 (19)</span>
+                  </span>
+                  <span class="font-label text-label-md text-success">Weekends</span>
+                </div>
+                <button type="button" onclick="openMentorProfile(&#39;Ananya Deshmukh&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">
+                  View Profile
+                </button>
+              </footer>
+            </article>
+
+            <!-- Mentor 3 -->
+            <article class="mentor-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-expertise="Robotics" data-college="NIT Kurukshetra" data-tier="Sponsored Track">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGMWPgGiF5khN5P1xLdIQYFs2Z6MlEFM8fZenJNml886A5amLhUCpX1dBZcQkwIQwm71qm4a0nNunt0RRGsA_PJG8NlIk_at_PHSm611y0OibvyxsOTha8pZLt3Dqlaq-QWOJ4XydrmbrO3MroBOceRUi4PbvSFWzrulsP-ochRpckZNGlD_8b2PhPaIcyn8E56x8hyqg1NUGvrQYUk9mf1sYD4N4VG7QW7xaY6yO2_VFhII68OlQuOA" alt="Prof. Vikramaditya Rao" class="w-14 h-14 rounded-full object-cover border border-outline-variant" data-stitch-original-src="e3524fab8e74929e===../../images/avatar_mentor_3.jpg">
+                    <div>
+                      <h2 class="font-title text-title-lg text-on-surface">Prof. Vikramaditya Rao</h2>
+                      <p class="font-body text-body-sm text-on-surface-variant">Professor, Mechanical &amp; Automation</p>
+                      <p class="font-label text-label-md text-secondary">NIT Kurukshetra</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Sponsored Track</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Robotic Kinematics, ROS2 Navigation Stacks, and Inter-College Mechatronics Grants.</p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Robotics &amp; Control</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">ROS2</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">MATLAB</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span>5.0 (31)</span>
+                  </span>
+                  <span class="font-label text-label-md text-success">Mon &amp; Wed</span>
+                </div>
+                <button type="button" onclick="openMentorProfile(&#39;Prof. Vikramaditya Rao&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">
+                  View Profile
+                </button>
+              </footer>
+            </article>
+
+            <!-- Mentor 4 -->
+            <article class="mentor-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full" data-expertise="Embedded Systems" data-college="BITS Pilani" data-tier="Reputation Track">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ5UHbXEt2hiG2sv6QdRO7KvZ_GO_tCKXydXfHLVClAU9OQcH5yygh9hnpSkyZSKe-i2avL1sae5pf9fAfWSAFYmtho84v6I2ScK1EqA-dEr-DkNgUTQjKzvfHx-0YGDGBRDUar6aJr5ASUMpV8HEgUxFc97fDmY81qhwqiqrzMUfWx8Te7aXQaXQY8CvYHTE2HGZPTjggYpILQcq57CmS_KVUjKPCNmZhnckaQ52Wj0fAQJolR0wy" alt="Siddharth Nair" class="w-14 h-14 rounded-full object-cover border border-outline-variant" data-stitch-original-src="2f4504a50be3d131===../../images/avatar_mentor_4.jpg">
+                    <div>
+                      <h2 class="font-title text-title-lg text-on-surface">Siddharth Nair</h2>
+                      <p class="font-body text-body-sm text-on-surface-variant">Principal Firmware Engineer &amp; Alumnus</p>
+                      <p class="font-label text-label-md text-secondary">BITS Pilani</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Reputation Track</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Embedded Linux, Zephyr RTOS, PCB Bring-up, and Hardware-Software Co-Design.</p>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Embedded Systems</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">C / RTOS</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">FPGA</span>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span>4.9 (14)</span>
+                  </span>
+                  <span class="font-label text-label-md text-on-surface-variant">Next week</span>
+                </div>
+                <button type="button" onclick="openMentorProfile(&#39;Siddharth Nair&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors duration-state-change">
+                  View Profile
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 2: ACTIVE PAIRINGS & PROGRESS -->
+        <section id="panel-pairings" class="hidden flex flex-col gap-gutter-lg">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Active Mentorship Pairings</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <article class="border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGMWPgGiF5khN5P1xLdIQYFs2Z6MlEFM8fZenJNml886A5amLhUCpX1dBZcQkwIQwm71qm4a0nNunt0RRGsA_PJG8NlIk_at_PHSm611y0OibvyxsOTha8pZLt3Dqlaq-QWOJ4XydrmbrO3MroBOceRUi4PbvSFWzrulsP-ochRpckZNGlD_8b2PhPaIcyn8E56x8hyqg1NUGvrQYUk9mf1sYD4N4VG7QW7xaY6yO2_VFhII68OlQuOA" alt="Prof. Vikramaditya Rao" class="w-11 h-11 rounded-full object-cover border border-outline-variant" data-stitch-original-src="e3524fab8e74929e===../../images/avatar_mentor_3.jpg">
+                    <div>
+                      <h3 class="font-title text-title-md text-on-surface">Prof. Vikramaditya Rao</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant">NIT Kurukshetra â€¢ Sponsored Track</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">In Progress</span>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between font-label text-label-sm text-on-surface-variant mb-gutter-xs">
+                    <span>Milestone 3 of 5: ROS2 Kinematics Simulation</span>
+                    <span class="tabular-nums">60%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-primary w-3/5"></div>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Next check-in: Thursday, 4:30 PM IST</p>
+              </article>
+
+              <article class="border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ5UHbXEt2hiG2sv6QdRO7KvZ_GO_tCKXydXfHLVClAU9OQcH5yygh9hnpSkyZSKe-i2avL1sae5pf9fAfWSAFYmtho84v6I2ScK1EqA-dEr-DkNgUTQjKzvfHx-0YGDGBRDUar6aJr5ASUMpV8HEgUxFc97fDmY81qhwqiqrzMUfWx8Te7aXQaXQY8CvYHTE2HGZPTjggYpILQcq57CmS_KVUjKPCNmZhnckaQ52Wj0fAQJolR0wy" alt="Siddharth Nair" class="w-11 h-11 rounded-full object-cover border border-outline-variant" data-stitch-original-src="2f4504a50be3d131===../../images/avatar_mentor_4.jpg">
+                    <div>
+                      <h3 class="font-title text-title-md text-on-surface">Siddharth Nair</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant">BITS Pilani â€¢ Reputation Track</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Pending Review</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Goal: Embedded Linux kernel driver architecture for inter-college sensor mesh.</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Requested Nov 26 â€¢ Awaiting mentor confirmation</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detailed Mentor Profile Modal -->
+  <div id="mentor-profile-modal" class="fixed inset-0 z-50 hidden bg-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDqnbBe7RWm3t_y-An0RHDUUu9Em5YVm3DxEqdosC0QWQxv7T-K13rMz_jte3viDuN7KlCR7S0zMv-fiJfI3_XYqJVwdzBwDa0ngVCzxVmIwnvU22YtMexgH5ZpeZTCyNDxkDVVc7i39_14pXQgQkO9xan_OOvqzqNhKthJL0t648u9HY7dQVogfA-mU7FTBD1OmV2tlGX-Ow-4EUipiae1O-0y4Dtr84XQBdCNeRUis0cp95UtdwOKg" alt="Dr. Arvind Mehta" class="w-16 h-16 rounded-full object-cover border border-outline-variant" data-stitch-original-src="045f5bb2692c1005===../../images/avatar_mentor_1.jpg">
+          <div>
+            <h2 id="modal-mentor-name" class="font-headline text-headline-sm text-on-surface">Dr. Arvind Mehta</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Associate Professor, Computer Science â€¢ IIT Delhi</p>
+            <span class="inline-block mt-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">Reputation Track</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeMentorProfile()" class="p-1 rounded text-on-surface-variant hover:text-on-surface" aria-label="Close modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div>
+          <h3 class="font-title text-title-sm text-on-surface mb-gutter-xs">Introduction</h3>
+          <p class="font-body text-body-md text-on-surface-variant">I advise undergraduate and graduate teams across partner institutions on distributed storage, consensus protocols, and reproducible systems benchmarking.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+            <h4 class="font-title text-title-sm text-on-surface mb-gutter-xs">Education</h4>
+            <p class="font-body text-body-sm text-on-surface-variant">Ph.D. Computer Science, IISc Bangalore<br>B.Tech CSE, IIT Kanpur</p>
+          </div>
+          <div class="p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+            <h4 class="font-title text-title-sm text-on-surface mb-gutter-xs">Experience &amp; Availability</h4>
+            <p class="font-body text-body-sm text-on-surface-variant">11 years in Systems Research<br>Available: Thu &amp; Fri (4:00 PM â€“ 6:00 PM)</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-title text-title-sm text-on-surface mb-gutter-xs">Mentorship Areas &amp; Skills</h3>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Distributed Systems</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Raft / Paxos</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Paper Writing</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface font-label text-label-sm">Systems Architecture</span>
+          </div>
+        </div>
+        <div class="p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+          <h3 class="font-title text-title-sm text-on-surface mb-gutter-xs">Student Testimonial</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">â€œDr. Mehta helped our cross-college team structure our Raft replication benchmark, which we later presented at an IEEE workshop.â€ â€” Meera Iyer, NIT Trichy</p>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeMentorProfile()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">Close</button>
+        <button type="button" onclick="openRequestForm()" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md">Request Mentorship</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mentorship Request Form Modal -->
+  <div id="mentor-request-modal" class="fixed inset-0 z-50 hidden bg-primary/40 flex items-center justify-center p-gutter-md">
+    <form onsubmit="submitMentorshipRequest(event)" class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface">Request Mentorship</h2>
+        <button type="button" onclick="closeRequestForm()" class="p-1 rounded text-on-surface-variant hover:text-on-surface" aria-label="Close modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Project or Research Topic</span>
+        <input type="text" required placeholder="e.g. Fault-tolerant key-value store for campus edge nodes" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Goals &amp; Expectations</span>
+        <textarea rows="4" required placeholder="Describe what you hope to achieve over the next 4-6 weeks..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"></textarea>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Preferred Cadence</span>
+        <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+          <option>Bi-weekly 30 min check-in</option>
+          <option>Weekly 30 min review</option>
+          <option>Single architecture feedback session</option>
+        </select>
+      </label>
+      <div class="pt-gutter-sm flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeRequestForm()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md">Send Request</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function switchMentorshipTab(tab) {
+      const discoverPanel = document.getElementById('panel-discover');
+      const pairingsPanel = document.getElementById('panel-pairings');
+      const tabDiscover = document.getElementById('tab-discover');
+      const tabPairings = document.getElementById('tab-pairings');
+      if (tab === 'discover') {
+        discoverPanel.classList.remove('hidden');
+        pairingsPanel.classList.add('hidden');
+        tabDiscover.className = 'pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg';
+        tabPairings.className = 'pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+      } else {
+        pairingsPanel.classList.remove('hidden');
+        discoverPanel.classList.add('hidden');
+        tabPairings.className = 'pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg';
+        tabDiscover.className = 'pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+      }
+    }
+    function filterMentors() {
+      const q = document.getElementById('mentor-search').value.toLowerCase();
+      const exp = document.getElementById('filter-expertise').value;
+      const col = document.getElementById('filter-college').value;
+      const tier = document.getElementById('filter-tier').value;
+      document.querySelectorAll('.mentor-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const matchQ = !q || text.includes(q);
+        const matchExp = !exp || card.dataset.expertise === exp;
+        const matchCol = !col || card.dataset.college === col;
+        const matchTier = !tier || card.dataset.tier === tier;
+        card.classList.toggle('hidden', !(matchQ && matchExp && matchCol && matchTier));
+      });
+    }
+    function openMentorProfile(name) {
+      document.getElementById('modal-mentor-name').textContent = name;
+      document.getElementById('mentor-profile-modal').classList.remove('hidden');
+    }
+    function closeMentorProfile() {
+      document.getElementById('mentor-profile-modal').classList.add('hidden');
+    }
+    function openRequestForm() {
+      closeMentorProfile();
+      document.getElementById('mentor-request-modal').classList.remove('hidden');
+    }
+    function closeRequestForm() {
+      document.getElementById('mentor-request-modal').classList.add('hidden');
+    }
+    function submitMentorshipRequest(e) {
+      e.preventDefault();
+      closeRequestForm();
+      switchMentorshipTab('pairings');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Admin Dashboard — Cross-Campus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bb3f019ad284d0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B82F6',
+        'on-primary': '#0B1120',
+        'primary-container': '#1D3557',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#60A5FA',
+        'on-secondary': '#0B1120',
+        'secondary-container': '#1E3352',
+        'on-secondary-container': '#BFDBFE',
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'sidebar': '#111827',
+        'surface-container-lowest': '#1E293B',
+        'surface-container-low': '#273449',
+        'surface-container': '#273449',
+        'surface-container-high': '#334155',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#132E22',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#2D2111',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#2C0B0E',
+        'error-container': '#32181B',
+        'on-error-container': '#FCA5A5',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Platform Admin Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-60 min-h-screen bg-sidebar border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-sm text-on-surface block leading-tight">Cross-Campus</span>
+              <span class="font-label text-label-sm text-secondary">Platform Ops</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1 text-on-surface-variant" aria-label="Close navigation">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform admin navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
+            <span>Platform Analytics</span>
+          </a>
+          <a href="#college-queue" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined" aria-hidden="true">apartment</span><span>Colleges</span></span>
+            <span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">4</span>
+          </a>
+          <a href="#mentor-queue" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined" aria-hidden="true">school</span><span>Mentor Requests</span></span>
+            <span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">9</span>
+          </a>
+          <a href="#moderation" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined" aria-hidden="true">gavel</span><span>Moderation Queue</span></span>
+            <span class="px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm tabular-nums">2</span>
+          </a>
+          <a href="#users" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+            <span>User Management</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-outline-variant">
+        <div class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ5UHbXEt2hiG2sv6QdRO7KvZ_GO_tCKXydXfHLVClAU9OQcH5yygh9hnpSkyZSKe-i2avL1sae5pf9fAfWSAFYmtho84v6I2ScK1EqA-dEr-DkNgUTQjKzvfHx-0YGDGBRDUar6aJr5ASUMpV8HEgUxFc97fDmY81qhwqiqrzMUfWx8Te7aXQaXQY8CvYHTE2HGZPTjggYpILQcq57CmS_KVUjKPCNmZhnckaQ52Wj0fAQJolR0wy" alt="Arjun Kapoor" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="2f4504a50be3d131===../../images/avatar_mentor_4.jpg">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface truncate">Arjun Kapoor</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">Platform Administrator</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface-variant" aria-label="Open navigation">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface">Platform Administration</h1>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm">Internal Operations</span>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Platform Overview Metrics -->
+        <section class="grid grid-cols-2 md:grid-cols-5 gap-gutter-md">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Total Registered Users</p>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">18,420</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Participating Colleges</p>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-gutter-xs">48</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Pending Colleges</p>
+            <p class="font-headline text-headline-md text-warning tabular-nums mt-gutter-xs">4</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Mentor Requests</p>
+            <p class="font-headline text-headline-md text-secondary tabular-nums mt-gutter-xs">9</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md col-span-2 md:col-span-1">
+            <p class="font-label text-label-sm text-on-surface-variant">Reported Content</p>
+            <p class="font-headline text-headline-md text-on-error-container tabular-nums mt-gutter-xs">2</p>
+          </div>
+        </section>
+
+        <!-- Pending College Verifications & Mentor Verification Requests -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+          <section id="college-queue" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Pending College Verifications</h2>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">MNIT Jaipur</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Domain: mnit.ac.in • Registrar Letter Attached</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" onclick="confirmPlatformAction(&#39;Verify and onboard MNIT Jaipur?&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Verify</button>
+                  <button type="button" onclick="confirmPlatformAction(&#39;Hold MNIT Jaipur application?&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant font-label text-label-sm">Hold</button>
+                </div>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">COEP Technological University</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Domain: coeptech.ac.in • AISHE Code Verified</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" onclick="confirmPlatformAction(&#39;Verify and onboard COEP Technological University?&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Verify</button>
+                  <button type="button" onclick="confirmPlatformAction(&#39;Hold COEP application?&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant font-label text-label-sm">Hold</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="mentor-queue" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Mentor Verification Requests</h2>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Dr. Kavita Krishnan • <span class="font-normal text-on-surface-variant">IIT Madras</span></p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Track: Reputation Track • VLSI &amp; Photonics</p>
+                </div>
+                <button type="button" onclick="confirmPlatformAction(&#39;Approve mentor credentials for Dr. Kavita Krishnan?&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm shrink-0">Approve</button>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Raghavendra Rao • <span class="font-normal text-on-surface-variant">BITS Pilani Alumnus</span></p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Track: Paid Expert Track • Cloud Infrastructure</p>
+                </div>
+                <button type="button" onclick="confirmPlatformAction(&#39;Approve mentor credentials for Raghavendra Rao?&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm shrink-0">Approve</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Moderation Queue & User Management -->
+        <section id="moderation" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+          <div class="p-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Moderation Queue &amp; Reported Content</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Internal Trust &amp; Safety</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Report ID</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Target</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Reason</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Severity</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">MOD-412</td>
+                  <td class="px-gutter-md py-gutter-sm text-on-surface">External Commercial Link in Project Post</td>
+                  <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Unsolicited promotional spam</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm">High</span></td>
+                  <td class="px-gutter-md py-gutter-sm"><button type="button" onclick="confirmPlatformAction(&#39;Remove reported post MOD-412?&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant font-label text-label-sm hover:bg-surface-container">Remove Post</button></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">MOD-413</td>
+                  <td class="px-gutter-md py-gutter-sm text-on-surface">Resource Listing #88 (Duplicate Entry)</td>
+                  <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Duplicate lab listing across departments</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Low</span></td>
+                  <td class="px-gutter-md py-gutter-sm"><button type="button" onclick="confirmPlatformAction(&#39;Archive duplicate listing MOD-413?&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant font-label text-label-sm hover:bg-surface-container">Archive</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div id="platform-confirm" class="fixed inset-0 z-50 hidden bg-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-on-surface">Confirm Platform Action</h2>
+      <p id="platform-confirm-text" class="font-body text-body-md text-on-surface-variant">Proceed?</p>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closePlatformConfirm()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" onclick="closePlatformConfirm()" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function confirmPlatformAction(msg) {
+      document.getElementById('platform-confirm-text').textContent = msg;
+      document.getElementById('platform-confirm').classList.remove('hidden');
+    }
+    function closePlatformConfirm() { document.getElementById('platform-confirm').classList.add('hidden'); }
+  </script>
+
+
+</body></html>

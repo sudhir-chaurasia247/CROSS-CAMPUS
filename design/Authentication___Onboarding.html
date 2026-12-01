@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Onboarding â€” Cross-Campus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2bb3f019ad284d0f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B82F6',
+        'on-primary': '#0B1120',
+        'primary-container': '#1D3557',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#60A5FA',
+        'on-secondary': '#0B1120',
+        'secondary-container': '#1E3352',
+        'on-secondary-container': '#BFDBFE',
+        'surface': '#0F172A',
+        'on-surface': '#F1F5F9',
+        'sidebar': '#111827',
+        'surface-container-lowest': '#1E293B',
+        'surface-container-low': '#273449',
+        'surface-container': '#273449',
+        'surface-container-high': '#334155',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#132E22',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271402',
+        'warning-container': '#2D2111',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#2C0B0E',
+        'error-container': '#32181B',
+        'on-error-container': '#FCA5A5',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0F172A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Minimal Auth Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface">Cross-Campus</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="switchAuthMode(&#39;signin&#39;)" id="nav-signin-btn" class="px-gutter-md py-gutter-xs rounded font-label text-label-md text-on-surface-variant hover:text-on-surface">Sign In</button>
+          <button type="button" onclick="switchAuthMode(&#39;onboarding&#39;)" id="nav-signup-btn" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md">Get Started</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-start justify-center px-gutter-md py-gutter-xl">
+      <div class="w-full max-w-2xl">
+        <!-- Mode Switcher -->
+        <div class="flex items-center justify-between mb-gutter-lg">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface" id="auth-page-title">Join Cross-Campus</h1>
+            <p class="font-body text-body-sm text-on-surface-variant" id="auth-page-subtitle">Verify your academic affiliation to collaborate across institutions.</p>
+          </div>
+          <div class="inline-flex rounded border border-outline-variant bg-surface-container-lowest p-1">
+            <button type="button" onclick="switchAuthMode(&#39;onboarding&#39;)" id="tab-mode-onboarding" class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">Sign Up</button>
+            <button type="button" onclick="switchAuthMode(&#39;signin&#39;)" id="tab-mode-signin" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Sign In</button>
+          </div>
+        </div>
+
+        <!-- SIGN IN PANEL -->
+        <section id="panel-signin" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl">
+          <form onsubmit="event.preventDefault(); window.location.href=&#39;../student-dashboard/StudentDashboard.html&#39;;" class="flex flex-col gap-gutter-md max-w-md mx-auto">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Welcome back</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Sign in with your verified college email address.</p>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">College Email</span>
+              <input type="email" value="Sudhir.sharma@nitkkr.ac.in" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Password</span>
+                <a href="#" class="font-label text-label-sm text-secondary hover:underline">Forgot password?</a>
+              </div>
+              <input type="password" value="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+            </label>
+            <button type="submit" class="w-full mt-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change">
+              Sign In to Workspace
+            </button>
+          </form>
+        </section>
+
+        <!-- STEP-BY-STEP ONBOARDING PANEL -->
+        <section id="panel-onboarding" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+          <!-- Step Indicator -->
+          <div class="bg-surface-container-low border-b border-outline-variant px-gutter-lg py-gutter-md">
+            <div class="grid grid-cols-4 gap-gutter-sm">
+              <button type="button" onclick="goToStep(1)" id="step-ind-1" class="flex items-center gap-gutter-xs text-left">
+                <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+                <span class="font-label text-label-md text-on-surface hidden sm:inline">Account</span>
+              </button>
+              <button type="button" onclick="goToStep(2)" id="step-ind-2" class="flex items-center gap-gutter-xs text-left">
+                <span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+                <span class="font-label text-label-md text-on-surface-variant hidden sm:inline">Verify Email</span>
+              </button>
+              <button type="button" onclick="goToStep(3)" id="step-ind-3" class="flex items-center gap-gutter-xs text-left">
+                <span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+                <span class="font-label text-label-md text-on-surface-variant hidden sm:inline">Select Role</span>
+              </button>
+              <button type="button" onclick="goToStep(4)" id="step-ind-4" class="flex items-center gap-gutter-xs text-left">
+                <span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm flex items-center justify-center tabular-nums">4</span>
+                <span class="font-label text-label-md text-on-surface-variant hidden sm:inline">Profile Setup</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 1: Account Creation -->
+          <div id="onboarding-step-1" class="p-gutter-xl flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Create your academic account</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Use your institutional email so your college affiliation can be verified.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Full Name</span>
+                <input type="text" value="Sudhir Chaurasia" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">College Email</span>
+                <input type="email" value="Sudhir.sharma@nitkkr.ac.in" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Password</span>
+              <input type="password" value="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              <span class="font-body text-body-sm text-on-surface-variant">Minimum 8 characters with at least one number.</span>
+            </label>
+            <div class="pt-gutter-sm flex justify-end">
+              <button type="button" onclick="goToStep(2)" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change">
+                Continue to Verification
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: College Email Verification -->
+          <div id="onboarding-step-2" class="hidden p-gutter-xl flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Verify your college email</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                We sent a 6-digit verification code to <span class="font-medium text-on-surface">Sudhir.sharma@nitkkr.ac.in</span>.
+              </p>
+            </div>
+            <div class="p-gutter-md rounded border border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-success" aria-hidden="true">verified</span>
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">NIT Kurukshetra</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Recognized partner domain (nitkkr.ac.in)</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Auto-matched</span>
+            </div>
+            <label class="flex flex-col gap-gutter-xs max-w-xs">
+              <span class="font-label text-label-md text-on-surface">6-Digit Code</span>
+              <input type="text" value="482910" maxlength="6" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-body-lg text-on-surface tracking-widest focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+            </label>
+            <div class="pt-gutter-sm flex items-center justify-between">
+              <button type="button" onclick="goToStep(1)" class="px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-lg">Back</button>
+              <button type="button" onclick="goToStep(3)" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg">Verify &amp; Continue</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Role Selection -->
+          <div id="onboarding-step-3" class="hidden p-gutter-xl flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Select your primary role</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">You can add secondary roles later from your profile settings.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="p-gutter-md rounded border-2 border-primary bg-primary-container cursor-pointer flex items-start gap-gutter-sm">
+                <input type="radio" name="role" value="student" checked class="mt-1 text-primary focus:ring-secondary">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Student</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Find mentors, collaborate on projects, request resources.</p>
+                </div>
+              </label>
+              <label class="p-gutter-md rounded border border-outline-variant hover:border-secondary cursor-pointer flex items-start gap-gutter-sm">
+                <input type="radio" name="role" value="alumni" class="mt-1 text-primary focus:ring-secondary">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Alumni</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Mentor students and stay connected with partner campuses.</p>
+                </div>
+              </label>
+              <label class="p-gutter-md rounded border border-outline-variant hover:border-secondary cursor-pointer flex items-start gap-gutter-sm">
+                <input type="radio" name="role" value="faculty" class="mt-1 text-primary focus:ring-secondary">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Faculty</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Advise research teams and host inter-college workshops.</p>
+                </div>
+              </label>
+              <label class="p-gutter-md rounded border border-outline-variant hover:border-secondary cursor-pointer flex items-start gap-gutter-sm">
+                <input type="radio" name="role" value="mentor" class="mt-1 text-primary focus:ring-secondary">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Mentor</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Offer structured guidance across Reputation or Expert tracks.</p>
+                </div>
+              </label>
+              <label class="p-gutter-md rounded border border-outline-variant hover:border-secondary cursor-pointer flex items-start gap-gutter-sm">
+                <input type="radio" name="role" value="college_admin" class="mt-1 text-primary focus:ring-secondary">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">College Administrator</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Manage institutional verifications and compliance metrics.</p>
+                </div>
+              </label>
+              <label class="p-gutter-md rounded border border-outline-variant hover:border-secondary cursor-pointer flex items-start gap-gutter-sm">
+                <input type="radio" name="role" value="resource_provider" class="mt-1 text-primary focus:ring-secondary">
+                <div>
+                  <p class="font-title text-title-sm text-on-surface">Resource Provider</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">List labs, software licenses, and equipment for sharing.</p>
+                </div>
+              </label>
+            </div>
+            <div class="pt-gutter-sm flex items-center justify-between">
+              <button type="button" onclick="goToStep(2)" class="px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-lg">Back</button>
+              <button type="button" onclick="goToStep(4)" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg">Continue to Profile</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Profile Setup -->
+          <div id="onboarding-step-4" class="hidden p-gutter-xl flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Complete your academic profile</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Help mentors and peers across other colleges understand your background.</p>
+            </div>
+
+            <div class="flex items-center gap-gutter-md p-gutter-md rounded border border-outline-variant bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnZPrNGj094DfIxFHZZo0PyuoRkKX7ByI3Ml9v9qOcbCN0m_YxUQoSkxsk-f0-ryWMw7zHhEAl4WBL5bv2-EMtfQ4k4m7p_EFuzJLLwJzSpmvAQzDhB1I82G38DkNf0nN0qI_D5NVVeidfg8BJyhAVxl9s1I8BBo_Nnxyen4AQoA3vEHxfHiklKXhSC0mgdrR9ViJNo0cm3ULOOlNkTd9tusZEWzQh9CZ-IxpOt7xQYo54Ag" alt="Sudhir Chaurasia profile preview" class="w-14 h-14 rounded-full object-cover border border-outline-variant" data-stitch-original-src="48e7e719e85ff8dc===../../images/avatar_sudhir.jpg">
+              <div class="flex-1">
+                <p class="font-title text-title-sm text-on-surface">Profile Picture</p>
+                <p class="font-body text-body-sm text-on-surface-variant">JPG or PNG, up to 2MB.</p>
+              </div>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest font-label text-label-md text-on-surface hover:bg-surface-container">Upload Photo</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">College / Institution</span>
+                <input type="text" value="NIT Kurukshetra" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Department</span>
+                <input type="text" value="Computer Engineering" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Academic / Graduation Year</span>
+                <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+                  <option>3rd Year (Class of 2027)</option>
+                  <option>1st Year (Class of 2029)</option>
+                  <option>2nd Year (Class of 2028)</option>
+                  <option>4th Year (Class of 2026)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Skills &amp; Interests</span>
+                <input type="text" value="Distributed Systems, Embedded Linux, Robotics" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary">
+              </label>
+            </div>
+
+            <div class="pt-gutter-sm flex items-center justify-between">
+              <button type="button" onclick="goToStep(3)" class="px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-lg">Back</button>
+              <a href="../student-dashboard/StudentDashboard.html" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change">
+                Finish Setup &amp; Open Dashboard
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function switchAuthMode(mode) {
+      const signinPanel = document.getElementById('panel-signin');
+      const onboardingPanel = document.getElementById('panel-onboarding');
+      const tabSignin = document.getElementById('tab-mode-signin');
+      const tabOnboarding = document.getElementById('tab-mode-onboarding');
+      const title = document.getElementById('auth-page-title');
+
+      if (mode === 'signin') {
+        signinPanel.classList.remove('hidden');
+        onboardingPanel.classList.add('hidden');
+        tabSignin.className = 'px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+        tabOnboarding.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+        title.textContent = 'Sign In to Cross-Campus';
+      } else {
+        onboardingPanel.classList.remove('hidden');
+        signinPanel.classList.add('hidden');
+        tabOnboarding.className = 'px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+        tabSignin.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+        title.textContent = 'Join Cross-Campus';
+      }
+    }
+
+    function goToStep(step) {
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById('onboarding-step-' + i);
+        const ind = document.getElementById('step-ind-' + i);
+        const circle = ind.querySelector('span:first-child');
+        const label = ind.querySelector('span:last-child');
+        if (i === step) {
+          panel.classList.remove('hidden');
+          circle.className = 'w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums';
+          label.className = 'font-label text-label-md text-on-surface hidden sm:inline';
+        } else {
+          panel.classList.add('hidden');
+          circle.className = i < step
+            ? 'w-6 h-6 rounded-full bg-success text-on-success font-label text-label-sm flex items-center justify-center tabular-nums'
+            : 'w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm flex items-center justify-center tabular-nums';
+          label.className = 'font-label text-label-md text-on-surface-variant hidden sm:inline';
+        }
+      }
+    }
+  </script>
+
+
+</body></html>
